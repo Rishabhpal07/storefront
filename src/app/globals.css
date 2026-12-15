@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f4f8ff;
+  color: #0a2a5e;
+}
+
+/* Slimmer range slider thumb to match the reference filter card */
+input[type="range"] {
+  accent-color: #ffffff;
+}
