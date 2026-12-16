@@ -71,7 +71,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 href="/"
                 className="mt-5 rounded-md bg-brand px-5 py-2.5 font-semibold text-white transition hover:bg-brand-dark"
               >
-                Clear all filters
+                Clear all filter
               </Link>
             </div>
           ) : (
