@@ -2,7 +2,7 @@
 
 A responsive e-commerce storefront built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS** for the WhatBytes Frontend Developer Intern assignment.
 
-**Live demo:** <add Vercel URL after deployment>
+**Live demo:** https://storefront-eight-weld.vercel.app/
 
 **Author:** Rishabh Pal — [github.com/Rishabhpal07](https://github.com/Rishabhpal07)
 
@@ -70,4 +70,3 @@ npm run start
 
 Deployed on Vercel. After deploying, add the live URL at the top of this README.
 
-## Screenshots
