@@ -71,5 +71,3 @@ npm run start
 Deployed on Vercel. After deploying, add the live URL at the top of this README.
 
 ## Screenshots
-
-<!-- Add screenshots of the listing, detail and cart pages here. -->

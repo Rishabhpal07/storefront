@@ -13,7 +13,6 @@ function HeaderInner() {
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
 
-  // Keep the input in sync when the URL changes (e.g. back button).
   useEffect(() => {
     setQuery(searchParams.get("q") ?? "");
   }, [searchParams]);
@@ -23,7 +22,6 @@ function HeaderInner() {
     const params = new URLSearchParams(searchParams.toString());
     if (value.trim()) params.set("q", value.trim());
     else params.delete("q");
-    // Searching always happens on the listing page.
     router.replace(pathname === "/" ? `/?${params.toString()}` : `/?${params.toString()}`, {
       scroll: false,
     });
@@ -33,7 +31,11 @@ function HeaderInner() {
     <header className="bg-brand">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-4 sm:px-6">
         <Link href="/" className="text-3xl font-bold tracking-tight text-white">
-          Logo
+          <img
+            src="/ecommerce_logo_cutout2.png"
+            alt="Storefront"
+            className="h-12 w-12 object-contain"
+          />
         </Link>
 
         <div className="relative order-3 w-full sm:order-2 sm:mx-auto sm:w-auto sm:flex-1 sm:max-w-xl">
@@ -72,7 +74,6 @@ function HeaderInner() {
 }
 
 export default function Header() {
-  // useSearchParams needs a Suspense boundary in the App Router.
   return (
     <Suspense fallback={<div className="h-[76px] bg-brand" />}>
       <HeaderInner />

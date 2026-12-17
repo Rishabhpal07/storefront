@@ -18,12 +18,13 @@ export interface Product {
   reviews: Review[];
 }
 
-// Local product catalogue used across the listing, detail and cart pages.
+export const MAX_PRICE = 10000;
+
 export const products: Product[] = [
   {
     id: 1,
     title: "Running Shoes",
-    price: 99,
+    price: 990,
     category: "Clothing",
     brand: "Puma",
     rating: 4.9,
@@ -41,7 +42,7 @@ export const products: Product[] = [
   {
     id: 2,
     title: "Wireless Headphones",
-    price: 149,
+    price: 1490,
     category: "Electronics",
     brand: "Apple",
     rating: 3.5,
@@ -59,7 +60,7 @@ export const products: Product[] = [
   {
     id: 3,
     title: "Backpack",
-    price: 129,
+    price: 1290,
     category: "Clothing",
     brand: "UrbanPack",
     rating: 3.4,
@@ -77,7 +78,7 @@ export const products: Product[] = [
   {
     id: 4,
     title: "Smartwatch",
-    price: 249,
+    price: 2490,
     category: "Electronics",
     brand: "Apple",
     rating: 2.7,
@@ -95,7 +96,7 @@ export const products: Product[] = [
   {
     id: 5,
     title: "Sunglasses",
-    price: 149,
+    price: 1490,
     category: "Clothing",
     brand: "RayBan",
     rating: 4.4,
@@ -113,7 +114,7 @@ export const products: Product[] = [
   {
     id: 6,
     title: "Digital Camera",
-    price: 499,
+    price: 4990,
     category: "Electronics",
     brand: "Canon",
     rating: 2.8,
@@ -131,7 +132,7 @@ export const products: Product[] = [
   {
     id: 7,
     title: "T-shirt",
-    price: 29,
+    price: 290,
     category: "Clothing",
     brand: "Gigabyte",
     rating: 3.2,
@@ -149,7 +150,7 @@ export const products: Product[] = [
   {
     id: 8,
     title: "Smartphone",
-    price: 699,
+    price: 6990,
     category: "Electronics",
     brand: "Samsung",
     rating: 3.1,
@@ -167,7 +168,7 @@ export const products: Product[] = [
   {
     id: 9,
     title: "Wireless Earbuds",
-    price: 129,
+    price: 1290,
     category: "Electronics",
     brand: "Apple",
     rating: 4.2,
@@ -185,7 +186,7 @@ export const products: Product[] = [
   {
     id: 10,
     title: "Smart Speaker",
-    price: 99,
+    price: 990,
     category: "Electronics",
     brand: "Amazon",
     rating: 5.0,
@@ -203,7 +204,7 @@ export const products: Product[] = [
   {
     id: 11,
     title: "Tablet",
-    price: 499,
+    price: 4990,
     category: "Electronics",
     brand: "Apple",
     rating: 3.2,
@@ -221,7 +222,7 @@ export const products: Product[] = [
   {
     id: 12,
     title: "Smartphone X",
-    price: 899,
+    price: 8990,
     category: "Electronics",
     brand: "Apple",
     rating: 2.5,
@@ -239,7 +240,7 @@ export const products: Product[] = [
   {
     id: 13,
     title: "Check Shirt",
-    price: 29,
+    price: 290,
     category: "Clothing",
     brand: "Roadster",
     rating: 3.6,
@@ -257,7 +258,7 @@ export const products: Product[] = [
   {
     id: 14,
     title: "Plaid Shirt",
-    price: 34,
+    price: 340,
     category: "Clothing",
     brand: "Highlander",
     rating: 3.5,
@@ -275,7 +276,7 @@ export const products: Product[] = [
   {
     id: 15,
     title: "Basketball Shoes",
-    price: 149,
+    price: 1490,
     category: "Clothing",
     brand: "Nike",
     rating: 4.8,
@@ -293,7 +294,7 @@ export const products: Product[] = [
   {
     id: 16,
     title: "Sports Sneakers",
-    price: 119,
+    price: 1190,
     category: "Clothing",
     brand: "Sparx",
     rating: 4.8,
@@ -311,7 +312,7 @@ export const products: Product[] = [
   {
     id: 17,
     title: "Leather Handbag",
-    price: 129,
+    price: 1290,
     category: "Clothing",
     brand: "Heshe",
     rating: 4.9,
@@ -329,7 +330,7 @@ export const products: Product[] = [
   {
     id: 18,
     title: "Gray Dress",
-    price: 34,
+    price: 340,
     category: "Clothing",
     brand: "Zara",
     rating: 2.7,
@@ -347,7 +348,7 @@ export const products: Product[] = [
   {
     id: 19,
     title: "Table Lamp",
-    price: 49,
+    price: 490,
     category: "Home",
     brand: "Philips",
     rating: 3.5,
@@ -365,7 +366,7 @@ export const products: Product[] = [
   {
     id: 20,
     title: "Showpiece Plant",
-    price: 39,
+    price: 390,
     category: "Home",
     brand: "HomeKart",
     rating: 4.7,
@@ -383,7 +384,7 @@ export const products: Product[] = [
   {
     id: 21,
     title: "Boxed Blender",
-    price: 39,
+    price: 390,
     category: "Home",
     brand: "Philips",
     rating: 4.6,
@@ -401,7 +402,7 @@ export const products: Product[] = [
   {
     id: 22,
     title: "Microwave Oven",
-    price: 89,
+    price: 890,
     category: "Home",
     brand: "Samsung",
     rating: 4.8,
@@ -419,7 +420,7 @@ export const products: Product[] = [
   {
     id: 23,
     title: "Bedside Table",
-    price: 299,
+    price: 2990,
     category: "Home",
     brand: "HomeKart",
     rating: 2.9,
@@ -437,7 +438,7 @@ export const products: Product[] = [
   {
     id: 24,
     title: "Conference Chair",
-    price: 499,
+    price: 4990,
     category: "Home",
     brand: "Knoll",
     rating: 4.9,

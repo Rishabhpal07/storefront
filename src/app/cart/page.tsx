@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
-const FREE_SHIPPING_THRESHOLD = 100;
-const SHIPPING_FEE = 9;
+const FREE_SHIPPING_THRESHOLD = 1000;
+const SHIPPING_FEE = 90;
 
 export default function CartPage() {
   const { items, subtotal, updateQuantity, removeItem, clearCart } = useCart();

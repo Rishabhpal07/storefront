@@ -1,17 +1,13 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { categories } from "@/data/products";
+import { categories, MAX_PRICE } from "@/data/products";
 
 interface Props {
   activeCategory: string;
   maxPrice: number;
 }
 
-/**
- * Filter sidebar. Every change is written to the URL search params
- * (category, price=0-1000) so a filtered view can be shared or bookmarked.
- */
 export default function Filters({ activeCategory, maxPrice }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -33,8 +29,7 @@ export default function Filters({ activeCategory, maxPrice }: Props) {
   }
 
   function handlePrice(value: number) {
-    // Stored as a range, e.g. price=0-500, to keep the URL explicit.
-    updateParams({ price: value >= 1000 ? null : `0-${value}` });
+    updateParams({ price: value >= MAX_PRICE ? null : `0-${value}` });
   }
 
   return (
@@ -75,7 +70,7 @@ export default function Filters({ activeCategory, maxPrice }: Props) {
           id="price"
           type="range"
           min={0}
-          max={1000}
+          max={MAX_PRICE}
           step={10}
           value={maxPrice}
           onChange={(event) => handlePrice(Number(event.target.value))}

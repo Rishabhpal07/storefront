@@ -11,7 +11,6 @@ interface Props {
   className?: string;
 }
 
-/** Add-to-cart button with brief "Added" feedback after a click. */
 export default function AddToCartButton({
   product,
   quantity = 1,

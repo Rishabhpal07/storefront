@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { PackageSearch } from "lucide-react";
-import { products } from "@/data/products";
+import { MAX_PRICE, products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import Filters from "@/components/Filters";
 
@@ -13,12 +13,11 @@ interface HomeProps {
   }>;
 }
 
-/** Parses "0-500" style price params into a max price (defaults to 1000). */
 function parseMaxPrice(priceParam?: string): number {
-  if (!priceParam) return 1000;
+  if (!priceParam) return MAX_PRICE;
   const parts = priceParam.split("-").map(Number);
   const max = parts.length === 2 ? parts[1] : parts[0];
-  return Number.isFinite(max) ? Math.min(Math.max(max, 0), 1000) : 1000;
+  return Number.isFinite(max) ? Math.min(Math.max(max, 0), MAX_PRICE) : MAX_PRICE;
 }
 
 export default async function Home({ searchParams }: HomeProps) {
@@ -27,8 +26,6 @@ export default async function Home({ searchParams }: HomeProps) {
   const maxPrice = parseMaxPrice(params.price);
   const query = (params.q ?? "").trim().toLowerCase();
 
-  // Filtering runs against the URL params, so the page is shareable:
-  // /?category=electronics&price=0-500&q=phone
   const visibleProducts = products.filter((product) => {
     const matchesCategory =
       category === "all" ||

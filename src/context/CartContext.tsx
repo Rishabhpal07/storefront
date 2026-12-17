@@ -18,9 +18,7 @@ export interface CartItem {
 
 interface CartContextValue {
   items: CartItem[];
-  /** Total number of units in the cart (shown as the header badge). */
   count: number;
-  /** Sum of price * quantity for every item. */
   subtotal: number;
   addItem: (product: Product, quantity?: number) => void;
   removeItem: (productId: number) => void;
@@ -34,22 +32,18 @@ const STORAGE_KEY = "storefront-cart";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  // Track hydration so we never overwrite a saved cart with the empty
-  // initial state before localStorage has been read on the client.
   const [hydrated, setHydrated] = useState(false);
 
-  // Load the persisted cart once, on the client only.
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) setItems(JSON.parse(saved) as CartItem[]);
-    } catch {
-      // Corrupt storage should never break the shop — start empty.
+    } catch (error) {
+      console.error("Failed to load the saved cart.", error);
     }
     setHydrated(true);
   }, []);
 
-  // Persist every change after hydration.
   useEffect(() => {
     if (!hydrated) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));

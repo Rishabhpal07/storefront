@@ -10,7 +10,6 @@ interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
 
-// Pre-render a static page for every product in the catalogue.
 export function generateStaticParams() {
   return products.map((product) => ({ id: String(product.id) }));
 }

@@ -9,7 +9,6 @@ interface Props {
   title: string;
 }
 
-/** Simple image carousel with thumbnails and prev/next arrows. */
 export default function ProductGallery({ images, title }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
 

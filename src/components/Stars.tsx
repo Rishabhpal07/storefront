@@ -1,6 +1,5 @@
 import { Star } from "lucide-react";
 
-/** Renders a 0–5 star rating, filled up to the nearest whole star. */
 export default function Stars({ rating }: { rating: number }) {
   return (
     <span

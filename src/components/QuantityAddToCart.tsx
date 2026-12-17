@@ -5,7 +5,6 @@ import { Minus, Plus } from "lucide-react";
 import type { Product } from "@/data/products";
 import AddToCartButton from "@/components/AddToCartButton";
 
-/** Quantity selector paired with the add-to-cart button on the detail page. */
 export default function QuantityAddToCart({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
 
